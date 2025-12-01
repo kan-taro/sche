@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>タスク & スケジュール管理</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Tailwind CSS CDN (v3) -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+/* Custom gradient for headers/buttons */
+.btn-primary {
+  @apply bg-gradient-to-r from-teal-400 to-green-500 text-white font-semibold py-2 px-4 rounded shadow hover:shadow-lg transition;
+}
+</style>
+</head>
+
+<body class="min-h-screen bg-gray-50 flex flex-col">
+
+<header class="bg-gradient-to-r from-teal-400 to-green-500 text-white p-4">
+  <h1 class="text-xl font-bold">タスク & スケジュール管理アプリ</h1>
+</header>
+
+<main class="flex-grow container mx-auto p-4 space-y-6">
+
+  <!-- Task Form -->
+  <section id="task-form" class="bg-white rounded shadow p-4">
+    <h2 class="text-lg font-semibold mb-3">タスクを追加・編集</h2>
+    <form id="addTaskForm" class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+      <input type="hidden" name="id" id="taskId">
+
+      <div>
+        <label for="title" class="block text-sm font-medium mb-1">タイトル</label>
+        <input type="text" id="title" required
+               class="w-full border rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-teal-400">
+      </div>
+
+      <div>
+        <label for="startDate" class="block text-sm font-medium mb-1">開始日</label>
+        <input type="date" id="startDate" required
+               class="w-full border rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-teal-400">
+      </div>
+
+      <div>
+        <label for="endDate" class="block text-sm font-medium mb-1">終了日</label>
+        <input type="date" id="endDate" required
+               class="w-full border rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-teal-400">
+      </div>
+
+      <div class="sm:col-span-3 flex justify-end space-x-2 mt-4 sm:mt-0">
+        <button type="submit" class="btn-primary">保存</button>
+        <button type="reset" id="cancelEdit" class="bg-gray-200 text-gray-800 py-2 px-4 rounded hover:bg-gray-300 transition hidden">キャンセル</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Schedule View (moved above task list) -->
+  <section id="schedule-view" class="bg-white rounded shadow p-4">
+    <h2 class="text-lg font-semibold mb-3">スケジュール表</h2>
+    <div class="overflow-x-auto">
+      <table id="scheduleTable" class="w-full border-collapse">
+        <!-- Header (dates) and body (tasks) will be injected by JS -->
+      </table>
+    </div>
+  </section>
+
+  <!-- Task List with filter tabs -->
+  <section id="task-list" class="bg-white rounded shadow p-4">
+    <h2 class="text-lg font-semibold mb-3">タスク一覧</h2>
+    <div class="flex space-x-2 mb-4">
+      <button id="tab-all" class="px-3 py-1 rounded bg-teal-400 text-white" data-filter="all">全て</button>
+      <button id="tab-completed" class="px-3 py-1 rounded bg-gray-200" data-filter="completed">完了</button>
+      <button id="tab-incomplete" class="px-3 py-1 rounded bg-gray-200" data-filter="incomplete">未完了</button>
+    </div>
+    <table class="w-full text-left border-collapse">
+      <thead>
+        <tr class="border-b bg-gray-100">
+          <th class="px-2 py-1">完了</th>
+          <th class="px-2 py-1">タイトル</th>
+          <th class="px-2 py-1">開始日</th>
+          <th class="px-2 py-1">終了日</th>
+          <th class="px-2 py-1">操作</th>
+        </tr>
+      </thead>
+      <tbody id="tasksTableBody"></tbody>
+    </table>
+  </section>
+
+</main>
+
+<footer class="bg-gray-200 text-center py-2 text-sm">&copy; 2025 タスク管理アプリ</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
